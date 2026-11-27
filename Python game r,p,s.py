@@ -9,8 +9,7 @@ if player == computer:
 elif (
     (player == "rock" and computer == "scissors")
     or (player == "paper" and computer == "rock")
-    or (player == "scissors" and computer == "paper")
-):
+    or (player == "scissors" and computer == "paper")):
     print("You win!")
 else:
     print("The computer wins!")

@@ -1,3 +1,11 @@
+# Game Rock Paper Scissors 🪨📄✂️
+Tohle je můj projekt "Game Rock Paper Scissors",je to jednoduchá hra v jazyce Python kde hráč hraje proti počítači.
+V kódu využívám vestavěný modul random pro náhodný výběr tahu počítače ze seznamu.
+Od uživatele získávám vstup pomocí funkce input a ošetřuji ho metodou lower.
+Celá herní logika a vyhodnocení vítěze, prohry nebo remízy na podmínkách if, elif, else , tahy se porovnávají pomocí
+operátorů and a or, a výsledek vypisuje uživateli pomocí funkcí print
+
+
 import random
 choices = ["rock", "paper", "scissors"]
 player = input("Choose rock, paper, or scissors: ").lower()

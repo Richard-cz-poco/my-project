@@ -1,0 +1,23 @@
+def season(m):
+    if m < 3:
+        return "zima"
+    elif m < 6:
+        return "jaro"
+    elif m < 9:
+        return "léto"
+    elif m < 12:
+        return "podzim"
+    else:
+        return "zima"
+
+def day_of_month(d):
+    if 1 <= d <= 31:
+        return f"{d}."
+    return "neplatný den"
+
+
+den = int(input("Napiš den v měsíci (1-31), ve kterém ses narodil: "))
+mesic = int(input("Napiš číslo měsíce (1-12), ve kterém ses narodil: "))
+
+print("Den v měsíci:", day_of_month(den))
+print("Roční období tvého narození:", season(mesic))

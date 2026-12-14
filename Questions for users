@@ -1,0 +1,107 @@
+from PyQt5.QtCore import Qt
+from PyQt5.QtWidgets import QVBoxLayout, QHBoxLayout, QPushButton, QLabel, QRadioButton, QGroupBox
+from PyQt5.QtWidgets import QApplication, QWidget
+from random import shuffle
+
+class Question():
+    def __init__(self, otazka: str, right_ans: str, wrong_1: str, wrong_2: str, wrong_3: str):
+        self.otazka = otazka
+        self.ans = [right_ans, wrong_1, wrong_2, wrong_3]
+
+def otazka(question: list, index: int = 0, ans: list = [0, 0]):
+    main_win = QWidget()
+
+    otazka_lbl = QLabel(question[index].otazka)
+
+    answers = ans
+    group_box_odpovedi = QGroupBox("Dostupné odpovědi")
+
+    odpovedi = question[index].ans
+    odpovedi_shuffle = odpovedi.copy()
+    shuffle(odpovedi_shuffle)
+
+    radio_buttons = []
+    v_layout = QVBoxLayout()
+    for i in range(2):
+        h_layout = QHBoxLayout()
+        for j in range(2):
+            button = QRadioButton(odpovedi_shuffle[i * 2 + j])
+            radio_buttons.append(button)
+            h_layout.addWidget(button, alignment=Qt.AlignLeft)
+        v_layout.addLayout(h_layout)
+    group_box_odpovedi.setLayout(v_layout)
+    button_ans = QPushButton("Potvrdit odpověď")
+
+    main_v_layout = QVBoxLayout()
+    main_v_layout.addWidget(otazka_lbl, alignment=Qt.AlignCenter)
+    main_v_layout.addSpacing(10)
+    main_v_layout.addWidget(group_box_odpovedi, alignment=Qt.AlignCenter)
+    main_v_layout.addSpacing(10)
+    main_v_layout.addWidget(button_ans, alignment=Qt.AlignCenter)
+    def dalsi_odpoved():
+        index_global = index + 1
+        if index_global < len(question):
+                otazka(Q, index_global, answers)
+                main_win.destroy()
+        else:
+            app.exit()
+
+    def statistika(ans: list):
+        spravne = ans[0]
+        spatne = ans[1]
+        uspesnost = round(spravne / (spravne + spatne) * 100, 2)
+
+        print("Statistika")
+        print(f"Správné odpovědi: {spravne}")
+        print(f"Špatné odpovědi: {spatne}")
+        print(f"Úspěšnost: {uspesnost} %\n")
+    def vyhodnoceni():
+        for tlacitko in radio_buttons:
+            if tlacitko.text() == odpovedi[0] and tlacitko.isChecked():
+                reakce = QLabel(f"Správná odpověď!")
+
+                for tlacitko in radio_buttons:
+                    tlacitko.hide()
+
+                v_layout.addWidget(reakce)
+                group_box_odpovedi.setLayout(v_layout)
+
+                button_ans.hide()
+                answers[0] += 1
+                statistika(answers)
+
+                nove_tlacitko = QPushButton("Přejít na další otázku")
+                nove_tlacitko.clicked.connect(dalsi_odpoved)
+                main_v_layout.addWidget(nove_tlacitko)
+                break
+            elif tlacitko.text() != odpovedi[0] and tlacitko.isChecked():
+                reakce = QLabel(f"Špatná odpověď, správná je: {odpovedi[0]}")
+
+                for tlacitko in radio_buttons:
+                    tlacitko.hide()
+
+                v_layout.addWidget(reakce)
+                group_box_odpovedi.setLayout(v_layout)
+
+                button_ans.hide()
+                answers[1] += 1
+                statistika(answers)
+
+                nove_tlacitko = QPushButton("Přejít na další otázku")
+                nove_tlacitko.clicked.connect(dalsi_odpoved)
+                main_v_layout.addWidget(nove_tlacitko)
+
+    button_ans.clicked.connect(vyhodnoceni)
+
+    main_win.setLayout(main_v_layout)
+    main_win.show()
+
+if __name__ == "__main__":
+    app = QApplication([])
+
+    q1 = Question("Máš rád jahody?", "ano", "ne", "trochu", "vůbec")
+    q2 = Question("Jakou barvu máš nejradši?", "modrou", "zelenou", "červenou", "žlutou")
+    q3 = Question("Jak se máš?", "dobře", "skvěle", "špatně", "nic moc")
+    Q = [q1, q2, q3]
+    otazka(Q)
+    app.exec_()
